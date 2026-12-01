@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reverie — step back into the moments that shaped you</title>
+<meta name="description" content="Reverie is a reflective interface for revisiting memories. Moments float as glowing bubbles, grouped by how they felt, and open into hazy, re-experienced scenes.">
+<meta name="theme-color" content="#12101B">
+<meta property="og:title" content="Reverie">
+<meta property="og:description" content="A reflective interface to revisit, recall and re-experience your memories.">
+<meta property="og:image" content="assets/icon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app" class="app" aria-label="Your memory constellation">
+
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <filter id="memS" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.035" numOctaves="2" seed="7" result="n"></feTurbulence>
+      <feDisplacementMap id="dispS" in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+    <filter id="memL" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.007 0.012" numOctaves="2" seed="3" result="n"></feTurbulence>
+      <feDisplacementMap id="dispL" in="SourceGraphic" in2="n" scale="48" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+    <filter id="wordGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+  </svg>
+
+  <div class="haze haze-a" aria-hidden="true"></div>
+  <div class="haze haze-b" aria-hidden="true"></div>
+
+  <div id="world" class="world">
+    <div id="motes" aria-hidden="true"></div>
+    <div id="groups"></div>
+    <div id="marbles"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <button id="homeBtn" class="wordmark" type="button" aria-label="Reverie — show all memories">
+        <svg viewBox="0 -10 654 180" aria-hidden="true">
+          <path d="M12 60 V160 M12 118 C12 66 32 60 56 60 M82 110 H182 M182 110 A50 50 0 1 0 169.2 143.5 M204 60 L250 160 L296 60 M318 110 H418 M418 110 A50 50 0 1 0 405.2 143.5 M444 60 V160 M444 118 C444 66 464 60 488 60 M514 60 V160 M542 110 H642 M642 110 A50 50 0 1 0 629.2 143.5" fill="none" stroke="#F1EEF8" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="514" cy="26" r="22" fill="#FFC24A" opacity=".6" filter="url(#wordGlow)"></circle>
+          <circle cx="514" cy="26" r="15" fill="#FFC24A"></circle>
+        </svg>
+      </button>
+      <span id="crumb" class="crumb" hidden><span class="slash" aria-hidden="true">/</span><span id="crumbLabel"></span></span>
+    </div>
+
+    <div class="search" data-nodrag>
+      <div class="sbox">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3ADC6" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+        <label for="q" class="sr-only">Search memories</label>
+        <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="search dates, people, places, things…" aria-controls="drop">
+        <button id="qClear" class="sclear" type="button" aria-label="Clear search" hidden>
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div id="drop" class="drop" hidden></div>
+    </div>
+
+    <div class="actions">
+      <button id="connectBtn" class="pill tall" type="button" aria-label="Connect photos">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"></rect><circle cx="12" cy="13" r="3.5"></circle><path d="M8 6l1.5-2h5L16 6"></path></svg>
+        <span class="connect-label">connect photos</span>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Peek into shared moments">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="12" r="5"></circle><circle cx="16" cy="12" r="5"></circle></svg>
+      </button>
+      <button id="addBtn" class="icon-btn solid" type="button" aria-label="Log a memory">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <button id="backBtn" class="pill back" type="button" hidden>
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"></path></svg>
+    all memories
+  </button>
+
+  <div class="filterbar" data-nodrag role="group" aria-label="Filter memories by feeling">
+    <span class="filter-label">feeling</span>
+    <div id="filters" class="filter-list"></div>
+  </div>
+
+  <p id="hint" class="hint" aria-live="polite"></p>
+
+  <div id="sheet" class="overlay" data-nodrag hidden></div>
+  <div id="detail" class="overlay" data-nodrag role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden></div>
+  <div id="burst" class="burst-layer" data-nodrag role="dialog" aria-modal="true" aria-labelledby="bTitle" hidden></div>
+
+  <noscript><p style="position:absolute;inset:auto 0 50% 0;text-align:center;color:#D6D1E4">Reverie needs JavaScript to float your memories.</p></noscript>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
